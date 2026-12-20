@@ -1,0 +1,12 @@
+verbosity=1
+bootlogo=false
+fdtfile=allwinner/sun50i-h618-vontar-h618-host.dtb
+rootdev=UUID=59fa61de-4dca-487f-a086-f68a3e6703a9
+rootfstype=ext4
+rootflags=rw,errors=remount-ro
+overlay_prefix=sun50i-h616
+overlays=
+extraargs=rw rootwait video=HDMI-A-1:1920x1080@60e plymouth.enable=0
+extraboardargs=net.ifnames=0 max_loop=128
+docker_optimizations=on
+usbstoragequirks=0x2537:0x1066:u,0x2537:0x1068:u

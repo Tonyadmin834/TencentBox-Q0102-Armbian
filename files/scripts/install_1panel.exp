@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+set timeout 600
+log_user 1
+spawn bash ./install.sh
+expect {
+  -re "Set 1Panel installation directory" { sleep 1; send "\r"; exp_continue }
+  -re "configure image acceleration" { sleep 1; send "y\r"; exp_continue }
+  -re "Set 1Panel port" { sleep 1; send "10086\r"; exp_continue }
+  -re "Set 1Panel secure entrance" { sleep 1; send "armbian\r"; exp_continue }
+  -re "Set 1Panel panel user" { sleep 1; send "admin\r"; exp_continue }
+  -re "Set 1Panel panel password" { sleep 1; send "ChangeMe_StrongPass\r"; exp_continue }
+  eof { }
+  timeout { puts "\nEXPECT TIMEOUT"; exit 2 }
+}
+catch wait result
+puts "\nEXIT STATUS: $result"
+exit [lindex $result 3]

@@ -1,0 +1,4 @@
+UUID=59fa61de-4dca-487f-a086-f68a3e6703a9	/	ext4	defaults,noatime,nodiratime,errors=remount-ro,commit=120	0	1
+LABEL=BOOT      /boot    vfat     defaults                                                    0 2
+tmpfs           /tmp     tmpfs    defaults,nosuid                                             0 0
+UUID=CEB0-32B8 /mnt/usb vfat defaults,nofail,noatime,uid=0,gid=0,umask=022,iocharset=utf8,shortname=mixed 0 0

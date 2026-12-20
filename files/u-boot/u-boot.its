@@ -1,0 +1,45 @@
+/dts-v1/;
+
+/ {
+	description = "Configuration to load U-Boot and firmware";
+	#address-cells = <1>;
+
+	images {
+		uboot {
+			description = "U-Boot";
+			data = /incbin/("u-boot-nodtb.bin");
+			type = "standalone";
+			os = "u-boot";
+			arch = "arm64";
+			compression = "none";
+			load = <0x4a000000>;
+		};
+		atf {
+			description = "ARM Trusted Firmware";
+			data = /incbin/("bl31.bin");
+			type = "firmware";
+			os = "arm-trusted-firmware";
+			arch = "arm64";
+			compression = "none";
+			load = <0x40000000>;
+			entry = <0x40000000>;
+		};
+		fdt-1 {
+			description = "sun50i-h618-transpeed-8k618-t";
+			data = /incbin/("u-boot.dtb");
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+		};
+	};
+
+	configurations {
+		default = "config-1";
+		config-1 {
+			description = "sun50i-h618-transpeed-8k618-t";
+			firmware = "atf";
+			loadables = "uboot";
+			fdt = "fdt-1";
+		};
+	};
+};
